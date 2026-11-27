@@ -364,3 +364,21 @@ h1.stack span,h1.stack em{display:block;white-space:nowrap}
 .gift-code{font-family:var(--serif);font-size:2rem;letter-spacing:.1em;margin:.5rem auto 1rem}
 .article-photo img{border-radius:var(--radius);width:100%}
 .faq{margin-top:1.5rem}
+
+/* home product row: centered, 3 across on wider screens */
+@media (min-width:700px){.feature-grid{grid-template-columns:repeat(auto-fit,minmax(220px,300px));justify-content:center}}
+/* lists inside text-and-photo get the lined style */
+.split .rte ul{max-width:28rem}
+.split .rte li{padding:.6rem 0;border-top:1px solid var(--sand)}
+.split .rte li:last-child{border-bottom:1px solid var(--sand)}
+.band-teal .split .rte li,.band-teal .rte li{border-color:rgba(178,138,74,.5)}
+@media (max-width:959px){.split .rte ul{margin-left:auto;margin-right:auto}}
+
+/* numbered steps: number in the margin, text flows normally */
+.list-steps li{display:block;position:relative;padding-left:2.5rem}
+.list-steps li::before{position:absolute;left:0;top:-.1rem}
+/* page titles fit on one line on phones where they can */
+.page-head h1{font-size:clamp(1.9rem,7.2vw,3.9rem)}
+
+/* empty photo slot on a card keeps its shape */
+.card-photo.ph{aspect-ratio:4/3;height:auto}
