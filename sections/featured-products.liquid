@@ -1,0 +1,48 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.count
+-%}
+<section class="{{ section.settings.background }}">
+  <div class="wrap">
+    {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+    <div class="grid product-grid">
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <article class="card product-card">
+            <div class="card-photo"><div class="ph square">Product photo</div></div>
+            <span class="tag">Coming soon</span>
+            <h3>Product name</h3>
+            <p class="price">$&mdash;</p>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    {% render 'buttons', s: section.settings %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Beautifully designed mahjong essentials. Inspired by connection." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Original racks and thoughtful essentials, designed to make every game feel a little more special." },
+    { "type": "collection", "id": "collection", "label": "Collection to show" },
+    { "type": "range", "id": "count", "label": "How many products", "min": 2, "max": 12, "step": 1, "default": 3 },
+    { "type": "select", "id": "background", "label": "Background", "default": "band-sand", "options": [
+      { "value": "", "label": "Cream" }, { "value": "band-sand", "label": "Sand" }
+    ] },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1", "label": "Button 1 label", "default": "Shop the Collection" },
+    { "type": "url", "id": "link_1", "label": "Button 1 link", "default": "/collections/all" },
+    { "type": "text", "id": "button_2", "label": "Button 2 label" },
+    { "type": "url", "id": "link_2", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "Products" }]
+}
+{% endschema %}

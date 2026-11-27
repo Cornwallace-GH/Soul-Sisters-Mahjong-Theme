@@ -1,0 +1,41 @@
+<div class="page-head">
+  <div class="wrap">
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}<div class="lead rte">{{ collection.description }}</div>{%- elsif section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+  </div>
+</div>
+<section class="band-sand collection-section">
+  <div class="wrap">
+    {%- paginate collection.products by section.settings.per_page -%}
+      {%- if collection.products.size > 1 -%}
+        <form class="sort" method="get">
+          <label for="SortBy">Sort by</label>
+          <select id="SortBy" name="sort_by" data-autosubmit>
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}"{% if option.value == collection.sort_by %} selected{% endif %}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+          <noscript><button class="btn btn-outline" type="submit">Sort</button></noscript>
+        </form>
+      {%- endif -%}
+      <div class="grid product-grid">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product %}
+        {%- else -%}
+          <p class="empty">New pieces are on the way. Check back soon.</p>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Intro text (when the collection has no description)", "default": "Original racks and thoughtfully chosen essentials, designed to make every game feel a little more special." },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 4, "max": 24, "step": 4, "default": 12 }
+  ]
+}
+{% endschema %}

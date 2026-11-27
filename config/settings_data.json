@@ -1,0 +1,18 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_cream": "#F4F3EE",
+      "color_ink": "#293536",
+      "color_deep_teal": "#315F62",
+      "color_teal": "#588B8B",
+      "color_terracotta": "#C8553D",
+      "color_plum": "#73566F",
+      "color_gold": "#B28A4A",
+      "color_blush": "#E9B6A5",
+      "color_sand": "#D8C8B2",
+      "location": "Rockwall, Texas",
+      "booking_link": "/pages/events"
+    }
+  }
+}

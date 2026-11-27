@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "text": "Original mahjong racks, thoughtfully chosen essentials, and welcoming lessons in Rockwall, Texas. Whether you’re new to the game or have played for years, there’s a seat for you here.",
+        "link_1": "shopify://collections/all",
+        "link_2": "shopify://pages/lessons"
+      }
+    },
+    "products": {
+      "type": "featured-products",
+      "settings": {
+        "count": 3,
+        "link_1": "shopify://collections/all"
+      }
+    },
+    "lessons": {
+      "type": "split",
+      "settings": {
+        "heading": "Mahjong. A Game That Brings Us Together.",
+        "text": "<p>New to the game? Our beginner lessons are small, relaxed, and full of questions and laughter. You don’t need to know a thing before you arrive.</p><ul><li>3-hour beginner lesson</li><li>Up to 4 students</li><li>Snacks and drinks provided</li></ul>",
+        "photo_note": "Photo of a lesson table",
+        "background": "band-teal",
+        "button_1": "See Lessons",
+        "link_1": "shopify://pages/lessons"
+      }
+    },
+    "story": {
+      "type": "split",
+      "settings": {
+        "heading": "A friendship gave it a name.",
+        "text": "<p>For more than 20 years, founder Mindi Potts and her best friend have called each other soul sisters. When Mindi taught her friend the game that had become so meaningful to her, the name finally found its purpose.</p>",
+        "photo_note": "Photo of Mindi",
+        "photo_first": true,
+        "button_2": "Read Our Story",
+        "link_2": "shopify://pages/about"
+      }
+    },
+    "help": {
+      "type": "cards",
+      "settings": {
+        "heading": "A little help at the table.",
+        "background": "band-sand"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Buying Guide",
+            "text": "<p>What to look for in a mahjong set, from your first to your forever.</p>",
+            "button": "Read the Guide",
+            "link": "shopify://pages/buying-guide"
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Favorite Finds",
+            "text": "<p>Tiles, racks, mats, and gifts we genuinely love.</p>",
+            "button": "Shop Favorites",
+            "link": "shopify://pages/favorites"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Free Resources",
+            "text": "<p>Practice games, beginner tips, and learning aids.</p>",
+            "button": "Keep Practicing",
+            "link": "shopify://pages/resources"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "banner": {
+      "type": "banner",
+      "settings": {
+        "link_1": "shopify://pages/contact",
+        "button_2": "Upcoming Dates",
+        "link_2": "shopify://pages/events"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "products",
+    "lessons",
+    "story",
+    "help",
+    "banner"
+  ]
+}

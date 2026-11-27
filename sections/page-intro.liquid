@@ -1,0 +1,26 @@
+<div class="page-head">
+  <div class="wrap">
+    <h1>{{ section.settings.line_1 }}{% if section.settings.line_2 != blank %} <em>{{ section.settings.line_2 }}</em>{% endif %}</h1>
+    {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+    {%- if section.settings.note != blank -%}<p class="disclosure">{{ section.settings.note }}</p>{%- endif -%}
+    {% render 'buttons', s: section.settings %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page intro",
+  "settings": [
+    { "type": "text", "id": "line_1", "label": "Heading", "default": "Page" },
+    { "type": "text", "id": "line_2", "label": "Heading ending (italic)", "default": "title." },
+    { "type": "textarea", "id": "text", "label": "Intro text" },
+    { "type": "textarea", "id": "note", "label": "Boxed note", "info": "For example a disclosure." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1", "label": "Button 1 label" },
+    { "type": "url", "id": "link_1", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2", "label": "Button 2 label" },
+    { "type": "url", "id": "link_2", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "Page intro" }]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+<article>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>{{ article.title }}</h1>
+      <p class="note">{{ article.published_at | date: '%B %-d, %Y' }}</p>
+    </div>
+  </div>
+  {%- if article.image != blank -%}
+    <div class="wrap article-photo">{{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 1000, 1600', sizes: '(min-width: 1120px) 1120px, 100vw' }}</div>
+  {%- endif -%}
+  <section>
+    <div class="wrap prose rte">{{ article.content }}</div>
+    <div class="wrap center"><div class="btn-row"><a href="{{ blog.url }}" class="btn btn-outline">Back to {{ blog.title }}</a></div></div>
+  </section>
+</article>
+
+{% schema %}
+{ "name": "Article" }
+{% endschema %}

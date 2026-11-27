@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "line_1": "Keep",
+        "line_2": "practicing.",
+        "text": "The best way to get comfortable is to play often. These help between games."
+      }
+    },
+    "online": {
+      "type": "cards",
+      "settings": {
+        "heading": "Practice online",
+        "background": "band-sand",
+        "note": "These are third-party sites."
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Mini Mahj",
+            "text": "<p>A daily one-game challenge.</p>",
+            "button": "Play Mini Mahj",
+            "link": "https://minimahjdaily.com/game",
+            "new_tab": true
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "The Drill Room",
+            "text": "<p>Practice drills from School of Mahjong.</p>",
+            "button": "Open the Drills",
+            "link": "https://schoolofmahjong.com/drills",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1"
+      ]
+    },
+    "tips": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Beginner tips",
+        "list_style": "checks",
+        "text": "<ul><li>Don’t try to memorize the whole card. Learn a few hands you like.</li><li>Keep your card in front of you every game.</li><li>Play often, even short games.</li><li>Ask questions. Every player was new once.</li><li>Laugh when the tiles don’t make sense yet.</li></ul>"
+      }
+    },
+    "aids": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Learning aids",
+        "background": "band-sand",
+        "text": "<p>Printable guides and practice sheets for students will live here.</p>"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "online",
+    "tips",
+    "aids"
+  ]
+}

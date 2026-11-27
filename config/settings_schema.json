@@ -1,0 +1,47 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Soul Sisters",
+    "theme_version": "1.0.0",
+    "theme_author": "Soul Sisters Mahjong",
+    "theme_documentation_url": "https://github.com/Cornwallace-GH/Soul-Sisters-Shopify-Theme",
+    "theme_support_url": "https://github.com/Cornwallace-GH/Soul-Sisters-Shopify-Theme"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo_icon", "label": "Logo icon", "info": "Leave empty to use the built-in Soul Sisters icon." },
+      { "type": "image_picker", "id": "logo_wordmark", "label": "Logo wordmark", "info": "Leave empty to use the built-in Soul Sisters wordmark." },
+      { "type": "image_picker", "id": "favicon", "label": "Browser tab icon" }
+    ]
+  },
+  {
+    "name": "Brand colors",
+    "settings": [
+      { "type": "color", "id": "color_cream", "label": "Cream (page background)", "default": "#F4F3EE" },
+      { "type": "color", "id": "color_ink", "label": "Ink (body text)", "default": "#293536" },
+      { "type": "color", "id": "color_deep_teal", "label": "Deep teal (headings, footer)", "default": "#315F62" },
+      { "type": "color", "id": "color_teal", "label": "Teal", "default": "#588B8B" },
+      { "type": "color", "id": "color_terracotta", "label": "Terracotta (main buttons, prices)", "default": "#C8553D" },
+      { "type": "color", "id": "color_plum", "label": "Plum (banners)", "default": "#73566F" },
+      { "type": "color", "id": "color_gold", "label": "Gold (thin lines)", "default": "#B28A4A" },
+      { "type": "color", "id": "color_blush", "label": "Blush", "default": "#E9B6A5" },
+      { "type": "color", "id": "color_sand", "label": "Sand", "default": "#D8C8B2" }
+    ]
+  },
+  {
+    "name": "Contact and social",
+    "settings": [
+      { "type": "text", "id": "contact_email", "label": "Business email", "info": "Shown in the footer once filled in." },
+      { "type": "url", "id": "social_instagram", "label": "Instagram link" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook link" },
+      { "type": "text", "id": "location", "label": "Location line", "default": "Rockwall, Texas" }
+    ]
+  },
+  {
+    "name": "Booking",
+    "settings": [
+      { "type": "url", "id": "booking_link", "label": "Book a Lesson link", "info": "Where every Book a Lesson button goes, for example the Events page or a Calendly link." }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+-%}
+<section class="product-page">
+  <div class="wrap product-layout">
+    <div class="product-media">
+      {%- if product.media.size > 0 -%}
+        <div class="product-main-photo">
+          {{ product.featured_media | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500, 800, 1100, 1400', sizes: '(min-width: 960px) 50vw, 100vw', alt: product.featured_media.alt | default: product.title, id: 'ProductMainPhoto' }}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <ul class="thumbs" role="list">
+            {%- for media in product.media -%}
+              {%- if media.media_type == 'image' -%}
+                <li><button type="button" class="thumb" data-full="{{ media | image_url: width: 1400 }}" aria-label="Show photo {{ forloop.index }}">{{ media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      {%- else -%}
+        <div class="ph square">Product photo</div>
+      {%- endif -%}
+    </div>
+
+    <div class="product-info">
+      <h1>{{ product.title }}</h1>
+      <div data-price-wrap>{% render 'price', product: product, variant: current %}</div>
+
+      {%- form 'product', product, class: 'product-form', data-product-form: '' -%}
+        {%- unless product.has_only_default_variant -%}
+          <label for="ProductVariant-{{ section.id }}">{{ product.options | join: ' / ' }}</label>
+          <select id="ProductVariant-{{ section.id }}" name="id" data-variant-select>
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}" data-price="{{ variant.price | money }}" data-available="{{ variant.available }}"{% if variant == current %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                {{ variant.title }}{% unless variant.available %} (sold out){% endunless %}
+              </option>
+            {%- endfor -%}
+          </select>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ current.id }}">
+        {%- endunless -%}
+        <label for="Quantity-{{ section.id }}">Quantity</label>
+        <input id="Quantity-{{ section.id }}" class="qty" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+        <button type="submit" class="btn btn-primary btn-wide" data-add{% unless current.available %} disabled{% endunless %}>
+          {%- if current.available -%}{{ section.settings.button_label }}{%- else -%}Sold out{%- endif -%}
+        </button>
+        {{ form | payment_button }}
+      {%- endform -%}
+
+      {%- if product.description != blank -%}<div class="rte product-desc">{{ product.description }}</div>{%- endif -%}
+      {%- if section.settings.note != blank -%}<p class="note">{{ section.settings.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "button_label", "label": "Add to cart label", "default": "Add to Cart" },
+    { "type": "textarea", "id": "note", "label": "Small note under the description" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign book_link = section.settings.button_link | default: settings.booking_link | default: '/pages/contact'
+-%}
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="{{ routes.root_url }}" class="brand" aria-label="{{ shop.name }} home">
+      {%- if settings.logo_icon != blank -%}
+        {{ settings.logo_icon | image_url: width: 120 | image_tag: class: 'brand-icon', alt: '', loading: 'eager' }}
+      {%- else -%}
+        <img src="{{ 'ssm-icon.png' | asset_url }}" alt="" class="brand-icon" width="142" height="240">
+      {%- endif -%}
+      {%- if settings.logo_wordmark != blank -%}
+        {{ settings.logo_wordmark | image_url: width: 400 | image_tag: class: 'brand-word', alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        <img src="{{ 'ssm-wordmark.png' | asset_url }}" alt="{{ shop.name }}" class="brand-word" width="900" height="241">
+      {%- endif -%}
+    </a>
+    <div class="bar-right">
+      <a href="{{ routes.cart_url }}" class="cart-link" aria-label="Cart, {{ cart.item_count }} items">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7Z M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        {%- if cart.item_count > 0 -%}<span class="cart-count">{{ cart.item_count }}</span>{%- endif -%}
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {%- for link in menu.links -%}
+          <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+        {%- endfor -%}
+        {%- if section.settings.button_label != blank -%}
+          <li><a href="{{ book_link }}" class="btn btn-primary">{{ section.settings.button_label }}</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Book a Lesson" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Leave empty to use the Book a Lesson link in theme settings." }
+  ]
+}
+{% endschema %}

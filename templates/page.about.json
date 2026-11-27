@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "line_1": "The story behind",
+        "line_2": "the name.",
+        "text": "Mahjong helped me rediscover connection. A lifelong friendship gave that connection a name."
+      }
+    },
+    "story": {
+      "type": "split",
+      "settings": {
+        "heading": "",
+        "text": "<p>For more than 20 years, my best friend and I have called each other soul sisters. When she visited in February 2026, I taught her the game that had become such a joy in my life, and the name finally found its purpose.</p><p>Today, Soul Sisters Mahjong brings beauty and intention to the table through original racks, curated finds, and welcoming lessons. Whether you’re new to the game or have played for years, there’s a seat for you.</p>",
+        "signature": "— Mindi Potts, Founder",
+        "photo_note": "Photo of Mindi",
+        "arch": true
+      }
+    },
+    "quote": {
+      "type": "banner",
+      "settings": {
+        "style": "quote",
+        "heading": "The name had been there all along. It simply took finding the right passion to give it purpose.",
+        "text": "",
+        "button_1": ""
+      }
+    },
+    "close": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "One Table. Endless Connections.",
+        "text": "",
+        "button_1": "Shop the Collection",
+        "link_1": "shopify://collections/all",
+        "button_2": "Learn to Play",
+        "link_2": "shopify://pages/lessons"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "story",
+    "quote",
+    "close"
+  ]
+}

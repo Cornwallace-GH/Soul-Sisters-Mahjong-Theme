@@ -1,0 +1,16 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": { "tagline": "One Table. Endless Connections.", "connect_heading": "Connect" },
+      "blocks": {
+        "explore": { "type": "menu", "settings": { "heading": "Explore", "menu": "main-menu" } },
+        "guides": { "type": "menu", "settings": { "heading": "Guides", "menu": "footer" } }
+      },
+      "block_order": ["explore", "guides"]
+    }
+  },
+  "order": ["footer"]
+}

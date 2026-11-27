@@ -1,0 +1,33 @@
+<div class="hero hero-photo-layout">
+  <div class="hero-photo">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 960px) 56vw, 100vw', alt: section.settings.image.alt | default: section.settings.image_alt }}
+    {%- else -%}
+      <span class="hero-photo-note">Mahjong photo goes here</span>
+    {%- endif -%}
+  </div>
+  <div class="wrap hero-inner">
+    <h1 class="stack"><span>{{ section.settings.line_1 }}</span> <em>{{ section.settings.line_2 }}</em></h1>
+    {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+    {% render 'buttons', s: section.settings %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Blends into the background. Landscape photos work best." },
+    { "type": "text", "id": "image_alt", "label": "Photo description", "default": "Mahjong tiles on a beautifully set table" },
+    { "type": "text", "id": "line_1", "label": "Heading line 1", "default": "One Table." },
+    { "type": "text", "id": "line_2", "label": "Heading line 2 (italic)", "default": "Endless Connections." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Original mahjong racks, thoughtfully chosen essentials, and welcoming lessons in Rockwall, Texas." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1", "label": "Button 1 label", "default": "Shop the Collection" },
+    { "type": "url", "id": "link_1", "label": "Button 1 link", "default": "/collections/all" },
+    { "type": "text", "id": "button_2", "label": "Button 2 label", "default": "Learn to Play" },
+    { "type": "url", "id": "link_2", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+<div class="page-head">
+  <div class="wrap"><h1>Your <em>cart.</em></h1></div>
+</div>
+<section class="cart-section">
+  <div class="wrap">
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-form" novalidate>
+        <ul class="cart-items" role="list">
+          {%- for item in cart.items -%}
+            <li class="cart-item">
+              <a href="{{ item.url }}" class="cart-thumb">
+                {%- if item.image != blank -%}
+                  {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.title }}
+                {%- else -%}
+                  <span class="ph square"></span>
+                {%- endif -%}
+              </a>
+              <div class="cart-detail">
+                <a href="{{ item.url }}" class="cart-title">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}<p class="note">{{ item.variant.title }}</p>{%- endunless -%}
+                <p class="price">{{ item.final_line_price | money }}</p>
+                <div class="cart-qty">
+                  <label for="Qty-{{ forloop.index }}">Quantity</label>
+                  <input id="Qty-{{ forloop.index }}" class="qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+                  <a href="{{ item.url_to_remove }}" class="remove">Remove</a>
+                </div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="cart-summary card">
+          <p class="cart-total"><span>Subtotal</span> <strong>{{ cart.total_price | money }}</strong></p>
+          <p class="note">Taxes and shipping are added at checkout.</p>
+          {%- if section.settings.show_note -%}
+            <label for="CartNote">Note for us</label>
+            <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+          {%- endif -%}
+          <div class="btn-row">
+            <button type="submit" name="update" class="btn btn-outline">Update</button>
+            <button type="submit" name="checkout" class="btn btn-primary">Check Out</button>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="center">
+        <p>Your cart is empty.</p>
+        <div class="btn-row"><a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">Shop the Collection</a></div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_note", "label": "Show a note box", "default": true }
+  ]
+}
+{% endschema %}

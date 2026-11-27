@@ -1,0 +1,20 @@
+{%- comment -%} Brand fonts (bundled, SIL Open Font License) and brand colors from theme settings. {%- endcomment -%}
+<style>
+  @font-face{font-family:'Cormorant Garamond';src:url({{ 'cormorant-garamond-latin-600-normal.woff2' | asset_url }}) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Cormorant Garamond';src:url({{ 'cormorant-garamond-latin-700-normal.woff2' | asset_url }}) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Cormorant Garamond';src:url({{ 'cormorant-garamond-latin-600-italic.woff2' | asset_url }}) format('woff2');font-weight:600;font-style:italic;font-display:swap}
+  @font-face{font-family:'Montserrat';src:url({{ 'montserrat-latin-400-normal.woff2' | asset_url }}) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'Montserrat';src:url({{ 'montserrat-latin-500-normal.woff2' | asset_url }}) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:'Montserrat';src:url({{ 'montserrat-latin-600-normal.woff2' | asset_url }}) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  :root{
+    --teal:{{ settings.color_teal }};
+    --terracotta:{{ settings.color_terracotta }};
+    --plum:{{ settings.color_plum }};
+    --cream:{{ settings.color_cream }};
+    --gold:{{ settings.color_gold }};
+    --deep-teal:{{ settings.color_deep_teal }};
+    --blush:{{ settings.color_blush }};
+    --sand:{{ settings.color_sand }};
+    --ink:{{ settings.color_ink }};
+  }
+</style>

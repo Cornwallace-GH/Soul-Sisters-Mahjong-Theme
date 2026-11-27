@@ -1,0 +1,16 @@
+{%- comment -%}
+  Two buttons from section settings: button_1/link_1 (solid) and button_2/link_2 (outline).
+  Pass s: section.settings. Optional style_2: 'btn-light' for dark backgrounds.
+{%- endcomment -%}
+{%- liquid
+  assign second = style_2 | default: 'btn-outline'
+  if s.background == 'band-teal'
+    assign second = 'btn-light'
+  endif
+-%}
+{%- if s.button_1 != blank or s.button_2 != blank -%}
+  <div class="btn-row">
+    {%- if s.button_1 != blank -%}<a href="{{ s.link_1 | default: '#' }}" class="btn btn-primary">{{ s.button_1 }}</a>{%- endif -%}
+    {%- if s.button_2 != blank -%}<a href="{{ s.link_2 | default: '#' }}" class="btn {{ second }}">{{ s.button_2 }}</a>{%- endif -%}
+  </div>
+{%- endif -%}

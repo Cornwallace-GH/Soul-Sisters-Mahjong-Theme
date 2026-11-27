@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "line_1": "Upcoming",
+        "line_2": "dates.",
+        "text": "Beginner lessons and select gatherings. New dates are added regularly."
+      }
+    },
+    "dates": {
+      "type": "cards",
+      "settings": {
+        "heading": "",
+        "note": "Don’t see a date that works? Tell us when you’re free and we’ll do our best."
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "American Mahjong 101",
+            "text": "<p>Rockwall, TX · 3 hours · 4 seats</p>",
+            "tag": "Example",
+            "price": "Date and time",
+            "button": "Reserve a Seat",
+            "link": "shopify://pages/contact",
+            "button_style": "btn-primary"
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Event name",
+            "text": "<p>Location · short description</p>",
+            "tag": "Example",
+            "price": "Date and time",
+            "button": "Learn More",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1"
+      ]
+    },
+    "cta": {
+      "type": "banner",
+      "settings": {
+        "heading": "Planning something special?",
+        "text": "Hosted lessons, partner events, and collaborations. Let’s talk.",
+        "link_1": "shopify://pages/contact"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "dates",
+    "cta"
+  ]
+}

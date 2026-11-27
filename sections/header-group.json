@@ -1,0 +1,9 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": { "type": "announcement", "settings": { "text": "Beginner mahjong lessons in Rockwall, TX", "link": "/pages/lessons" } },
+    "header": { "type": "header", "settings": { "menu": "main-menu", "button_label": "Book a Lesson" } }
+  },
+  "order": ["announcement", "header"]
+}

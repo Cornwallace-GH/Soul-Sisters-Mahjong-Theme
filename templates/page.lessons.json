@@ -1,0 +1,125 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "line_1": "Mahjong.",
+        "line_2": "A Game That Brings Us Together.",
+        "text": "Our American Mahjong 101 lesson is made for complete beginners: three hours, up to four students, and a table where no question is too small."
+      }
+    },
+    "prices": {
+      "type": "cards",
+      "settings": {
+        "heading": "Choose your seat.",
+        "background": "band-sand"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Lesson + current card",
+            "text": "<p>Per person. Includes your own National Mah Jongg League card to take home.</p>",
+            "price": "$55",
+            "button": "Reserve Your Seat",
+            "link": "shopify://pages/events",
+            "button_style": "btn-primary"
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Lesson only",
+            "text": "<p>Per person. For players who already have the current card.</p>",
+            "price": "$35",
+            "button": "Reserve Your Seat",
+            "link": "shopify://pages/events",
+            "button_style": "btn-primary"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1"
+      ]
+    },
+    "details": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "The details",
+        "list_style": "facts",
+        "text": "<ul><li><strong>Length:</strong> 3 hours. Please arrive 10 minutes early.</li><li><strong>Group size:</strong> 4 students maximum.</li><li><strong>Location:</strong> Mindi’s home in Rockwall, TX. The address is shared once your seat is confirmed.</li><li><strong>Refreshments:</strong> Snacks and drinks provided.</li><li><strong>Good to know:</strong> A small, friendly French bulldog lives at the home.</li></ul>"
+      }
+    },
+    "steps": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "From first tile to “Mahjong!”",
+        "list_style": "steps",
+        "background": "band-teal",
+        "text": "<ol><li><strong>Meet the tiles.</strong> Suits, winds, dragons, flowers, and jokers.</li><li><strong>Read the card.</strong> How the National Mah Jongg League card and its hands work.</li><li><strong>Set up and pass.</strong> Build the walls and play the Charleston.</li><li><strong>Play the game.</strong> Picking, discarding, calling, exposing, and declaring Mahjong.</li><li><strong>Leave confident.</strong> Guided play so you’re ready for your next table.</li></ol>"
+      }
+    },
+    "hosted": {
+      "type": "split",
+      "settings": {
+        "heading": "Bring the lesson to your home.",
+        "text": "<p>Have a few friends who want to learn together? Mindi can bring a beginner lesson to your home. Share your preferred date, your area, and your group size, and we’ll follow up with availability and pricing.</p>",
+        "photo_note": "Photo of a hosted lesson",
+        "photo_first": true,
+        "button_1": "Request a Hosted Lesson",
+        "link_1": "shopify://pages/contact"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Good to know"
+      },
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need any experience?",
+            "answer": "<p>None at all. The lesson starts from the very beginning, and nobody is expected to memorize the card on day one.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What should I bring?",
+            "answer": "<p>Just yourself. Tiles, racks, and snacks are provided. If you already own the current NMJL card, bring it along.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I come with a friend?",
+            "answer": "<p>Absolutely. Book seats together, or gather three friends and fill the whole table.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What if I need to cancel?",
+            "answer": "<p>Add your cancellation policy here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "prices",
+    "details",
+    "steps",
+    "hosted",
+    "faq"
+  ]
+}

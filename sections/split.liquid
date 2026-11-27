@@ -1,0 +1,46 @@
+<section class="{{ section.settings.background }}">
+  {%- if section.settings.heading != blank -%}
+    <div class="wrap">
+      <h2>{{ section.settings.heading }}</h2>
+      <hr class="rule">
+    </div>
+  {%- endif -%}
+  <div class="wrap split{% if section.settings.photo_first %} flip{% endif %}">
+    <div>
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if section.settings.signature != blank -%}<p class="signature">{{ section.settings.signature }}</p>{%- endif -%}
+      {% render 'buttons', s: section.settings %}
+    </div>
+    {%- if section.settings.image != blank -%}
+      <div class="media{% if section.settings.arch %} arch{% endif %}">
+        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 960px) 45vw, 100vw' }}
+      </div>
+    {%- else -%}
+      <div class="ph{% if section.settings.arch %} arch{% endif %}">{{ section.settings.photo_note }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Text and photo",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell your story here.</p>" },
+    { "type": "text", "id": "signature", "label": "Signature line", "info": "For example: — Mindi Potts, Founder" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "photo_note", "label": "Placeholder note", "default": "Photo goes here", "info": "Shown until a photo is added." },
+    { "type": "checkbox", "id": "arch", "label": "Arched photo frame", "default": false },
+    { "type": "checkbox", "id": "photo_first", "label": "Photo on the left (desktop)", "default": false },
+    { "type": "select", "id": "background", "label": "Background", "default": "", "options": [
+      { "value": "", "label": "Cream" }, { "value": "band-sand", "label": "Sand" }, { "value": "band-teal", "label": "Deep teal" }
+    ] },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1", "label": "Button 1 label" },
+    { "type": "url", "id": "link_1", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2", "label": "Button 2 label" },
+    { "type": "url", "id": "link_2", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "Text and photo" }]
+}
+{% endschema %}

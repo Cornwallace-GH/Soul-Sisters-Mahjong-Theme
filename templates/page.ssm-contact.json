@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "line_1": "Get in",
+        "line_2": "touch.",
+        "text": "Thank you so much for your interest in Soul Sisters Mahjong! Tell us a little about what you’re looking for and we’ll get back to you."
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {}
+    },
+    "note": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "",
+        "text": "<p>Lessons are held in Rockwall, Texas. For privacy, the address is shared once your seat is confirmed.</p>"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "form",
+    "note"
+  ]
+}

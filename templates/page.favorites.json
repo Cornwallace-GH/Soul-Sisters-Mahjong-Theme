@@ -1,0 +1,124 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "line_1": "Things we",
+        "line_2": "genuinely love.",
+        "text": "Tiles, racks, mats, and gifts we’ve used, played with, or given ourselves.",
+        "note": "Soul Sisters Mahjong may earn a small commission when you shop through select links or use our codes, at no additional cost to you."
+      }
+    },
+    "finds": {
+      "type": "cards",
+      "settings": {
+        "heading": "",
+        "background": "band-sand"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Tile Sets",
+            "text": "<p><strong>Product name</strong>. Add why Mindi loves it.</p>",
+            "show_photo": true,
+            "button": "Shop This Find",
+            "new_tab": true
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Racks & Pushers",
+            "text": "<p><strong>Product name</strong>. Add why Mindi loves it.</p>",
+            "show_photo": true,
+            "button": "Shop This Find",
+            "new_tab": true
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Mats",
+            "text": "<p><strong>Product name</strong>. Add why Mindi loves it.</p>",
+            "show_photo": true,
+            "button": "Shop This Find",
+            "new_tab": true
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "Travel & Storage",
+            "text": "<p><strong>Product name</strong>. Add why Mindi loves it.</p>",
+            "show_photo": true,
+            "button": "Shop This Find",
+            "new_tab": true
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "title": "Gifts",
+            "text": "<p><strong>Product name</strong>. Add why Mindi loves it.</p>",
+            "show_photo": true,
+            "button": "Shop This Find",
+            "new_tab": true
+          }
+        },
+        "c5": {
+          "type": "card",
+          "settings": {
+            "title": "Accessories",
+            "text": "<p><strong>Product name</strong>. Add why Mindi loves it.</p>",
+            "show_photo": true,
+            "button": "Shop This Find",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
+    },
+    "partners": {
+      "type": "cards",
+      "settings": {
+        "heading": "Save with our partners"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Miss Mahjong",
+            "text": "<p>Use code <strong>SOULSISTERS</strong> for 10% off.</p>",
+            "tag": "Verify",
+            "button": "Shop Miss Mahjong",
+            "new_tab": true
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Partner name",
+            "text": "<p>Add the partner’s code and offer once the terms are confirmed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "finds",
+    "partners"
+  ]
+}

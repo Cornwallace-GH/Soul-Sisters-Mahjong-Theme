@@ -1,0 +1,24 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your gift card &ndash; {{ shop.name }}</title>
+    {% render 'theme-styles' %}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="page-head">
+      <div class="wrap center">
+        <h1>Your <em>gift card.</em></h1>
+        <p class="big-price">{{ gift_card.balance | money }}</p>
+        {%- if gift_card.expired or gift_card.enabled == false -%}<p class="note">This gift card is no longer active.</p>{%- endif -%}
+        <p>Use this code at checkout:</p>
+        <p class="gift-code">{{ gift_card.code | format_code }}</p>
+        <div class="btn-row"><a href="{{ shop.url }}" class="btn btn-primary">Start Shopping</a></div>
+      </div>
+    </main>
+  </body>
+</html>

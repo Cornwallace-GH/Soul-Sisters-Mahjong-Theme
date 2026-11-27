@@ -1,0 +1,15 @@
+{%- comment -%} Product card. Pass product. {%- endcomment -%}
+<article class="card product-card">
+  <a href="{{ product.url }}" class="product-card-link">
+    <div class="card-photo">
+      {%- if product.featured_media != blank -%}
+        {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 960px) 25vw, (min-width: 700px) 33vw, 50vw', alt: product.featured_media.alt | default: product.title }}
+      {%- else -%}
+        <div class="ph square">Product photo</div>
+      {%- endif -%}
+    </div>
+    {%- unless product.available -%}<span class="tag">Sold out</span>{%- endunless -%}
+    <h3>{{ product.title }}</h3>
+    {% render 'price', product: product %}
+  </a>
+</article>

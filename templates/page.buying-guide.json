@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "line_1": "Choosing your",
+        "line_2": "mahjong set.",
+        "text": "A good set is one you love to play with. Here’s what to look for, whether it’s your first set or your forever set."
+      }
+    },
+    "look": {
+      "type": "cards",
+      "settings": {
+        "heading": "What to look for",
+        "background": "band-sand"
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Material",
+            "text": "<p>Durability, weight, finish, and how the tiles feel in your hand. Look for consistency from tile to tile.</p>"
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Finish and detail",
+            "text": "<p>Crisp engraving or printing, even paint, clean edges, and no sloppy fill.</p>"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Readability",
+            "text": "<p>Can you tell bams, craks, dots, winds, dragons, flowers, and jokers apart at a glance? Contrast matters.</p>"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "Size and handling",
+            "text": "<p>Mostly personal preference. Check the dimensions, how they fit your racks, and how easily they travel.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "tiers": {
+      "type": "cards",
+      "settings": {
+        "heading": "Good, Better, Best",
+        "note": "A higher price doesn’t always mean a better set. Choose the one that feels right at your table."
+      },
+      "blocks": {
+        "c0": {
+          "type": "card",
+          "settings": {
+            "title": "Good",
+            "text": "<ul><li>Clear symbols</li><li>Consistent tiles</li><li>Reliable construction</li><li>Comfortable size</li><li>Practical starter value</li></ul>"
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Better",
+            "text": "<ul><li>More refined finish</li><li>Stronger readability</li><li>More consistent decoration</li><li>Comfortable hand-feel</li></ul>"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Best",
+            "text": "<ul><li>Premium craftsmanship</li><li>Exceptional legibility</li><li>Consistent detailing</li><li>Materials and size that fit you</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "next": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "",
+        "text": "",
+        "button_1": "See Our Favorite Finds",
+        "link_1": "shopify://pages/favorites"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "look",
+    "tiers",
+    "next"
+  ]
+}
