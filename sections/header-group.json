@@ -1,9 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
   "sections": {
-    "announcement": { "type": "announcement", "settings": { "text": "Beginner mahjong lessons in Rockwall, TX", "link": "/pages/lessons" } },
-    "header": { "type": "header", "settings": { "menu": "main-menu", "button_label": "Book a Lesson" } }
+    "announcement": {
+      "type": "announcement",
+      "settings": {
+        "text": "Something Beautiful Is Taking Root — Coming Early 2027",
+        "link": "https://www.signupgenius.com/go/10C0445ADAD2BAAFCCE9-64192377-mahjong"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "ssm-coming-soon-navigation",
+        "button_label": "Book a Lesson",
+        "button_link": "https://www.signupgenius.com/go/10C0445ADAD2BAAFCCE9-64192377-mahjong"
+      }
+    }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

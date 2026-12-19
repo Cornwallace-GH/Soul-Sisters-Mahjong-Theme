@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "page_intro_aGX3HD": {
+      "type": "page-intro",
+      "custom_css": [
+        "div:has(> a + a) {justify-content: center; text-align: center;}"
+      ],
+      "name": "Page intro",
+      "settings": {
+        "line_1": "American Mahjong Lessons",
+        "line_2": "Learn. Play. Connect.",
+        "text": "Discover the joy of American Mahjong through personalized instruction in a relaxed, welcoming setting. Learn the fundamentals, build confidence and make meaningful connections around the table.\n\nWhether you're learning individually or gathering friends for a private lesson, there's a seat for you at our table.",
+        "note": "",
+        "button_1": "View Upcoming Lessons",
+        "link_1": "https://www.signupgenius.com/go/10C0445ADAD2BAAFCCE9-64192377-mahjong",
+        "button_2": "Inquire About a Lesson",
+        "link_2": "shopify://pages/contact"
+      }
+    },
+    "cards_zMNwCT": {
+      "type": "cards",
+      "blocks": {
+        "card_4Rzxjg": {
+          "type": "card",
+          "settings": {
+            "show_photo": false,
+            "tag": "",
+            "title": "Beginner Mahjong Lesson",
+            "price": "$55",
+            "text": "<p>per person</p><p>Learn American Mahjong in a relaxed, small-group setting with personalized instruction designed to help you build confidence at the table.</p><ul><li>3-hour beginner lesson</li><li>Up to 4 players</li><li>Hosted in my home in Rockwall, TX</li><li>Official NMJL card to keep</li><li>All mahjong essentials provided</li><li>Complimentary small bites & refreshments</li></ul>",
+            "button": "View Upcoming Lessons",
+            "link": "https://www.signupgenius.com/go/10C0445ADAD2BAAFCCE9-64192377-mahjong",
+            "button_style": "btn-outline",
+            "new_tab": false
+          }
+        },
+        "card_GxxRRY": {
+          "type": "card",
+          "settings": {
+            "show_photo": false,
+            "tag": "",
+            "title": "Private Group Mahjong Lesson",
+            "price": "$50",
+            "text": "<p>per person</p><p>Gather your friends, family or colleagues for a personalized American Mahjong lesson. A wonderful way to learn something new and spend meaningful time together.</p><ul><li>3-hour beginner lesson</li><li>Groups of 4–12 players</li><li>Hosted at your home or chosen location</li><li>Official NMJL card for each player to keep</li><li>All mahjong essentials provided</li><li>Personalized group instruction</li></ul>",
+            "button": "Inquire About a Private Lesson",
+            "link": "shopify://pages/contact",
+            "button_style": "btn-outline",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "card_4Rzxjg",
+        "card_GxxRRY"
+      ],
+      "custom_css": [
+        ".band-sand,.band-teal {background-color: #73566f !important;}",
+        "[class*=\"note\"] {color: #f3f1e9 !important; font-size: 15px; line-height: 1.7; text-align: center; white-space: pre-line;}",
+        "[class*=\"price\"] {color: #e9b6a5 !important;}",
+        "a[class*=\"btn\"],a[class*=\"button\"] {color: #e9b6a5 !important; border-color: #e9b6a5 !important;}",
+        "a[class*=\"btn\"]:hover,a[class*=\"button\"]:hover {background: #e9b6a5; color: #315f62 !important;}"
+      ],
+      "name": "Cards",
+      "settings": {
+        "heading": "Choose Your Lesson Experience",
+        "text": "",
+        "note": "No prior experience is necessary. Both lesson experiences include everything you need to begin your American Mahjong journey.\n\nAll lessons must be reserved at least 72 hours in advance. Full payment is required at the time of booking. Private Group Mahjong Lessons are reserved by full tables of four. Additional travel and optional furniture rental fees may apply.",
+        "background": "band-teal"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "page_intro_aGX3HD",
+    "cards_zMNwCT"
+  ]
+}

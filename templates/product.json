@@ -1,8 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {}
+      "custom_css": [
+        "ul {list-style-type: disc; padding-left: 1.5em;}",
+        "li {display: list-item; margin-bottom: 4px;}"
+      ],
+      "settings": {
+        "button_label": "Add to Cart",
+        "note": ""
+      }
     }
   },
   "order": [

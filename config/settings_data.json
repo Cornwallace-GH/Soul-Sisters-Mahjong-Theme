@@ -1,5 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "current": "Default",
+  "current": {
+    "logo_icon": "shopify://shop_images/SSM_Icon_Boarder_Transparent.png",
+    "logo_wordmark": "shopify://shop_images/SoulSisters_Mahjong_Wordmark.png",
+    "favicon": "shopify://shop_images/SSM_Favicon_v1.png",
+    "color_cream": "#F4F3EE",
+    "color_ink": "#293536",
+    "color_deep_teal": "#315F62",
+    "color_teal": "#588B8B",
+    "color_terracotta": "#C8553D",
+    "color_plum": "#73566F",
+    "color_gold": "#B28A4A",
+    "color_blush": "#E9B6A5",
+    "color_sand": "#D8C8B2",
+    "contact_email": "connect@soulsistersmahjong.com",
+    "social_instagram": "https://www.instagram.com/soulsistersmahjong/",
+    "social_facebook": "https://www.facebook.com/soulsistersmahjong",
+    "location": "",
+    "booking_link": "shopify://pages/mahjong-lessons",
+    "content_for_index": [],
+    "blocks": {
+      "1850493961649900144": {
+        "type": "shopify://apps/apntly/blocks/main-app-embed/17a520a2-4844-483a-826a-11cb5dd0370d",
+        "disabled": false,
+        "settings": {}
+      },
+      "10653092989201779468": {
+        "type": "shopify://apps/managed-markets/blocks/adaptive_pricing_banner/01a04a8f-9b00-7a7d-a048-ecae6789cdfc",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  },
   "presets": {
     "Default": {
       "color_cream": "#F4F3EE",
@@ -14,5 +54,11 @@
       "location": "Rockwall, Texas",
       "booking_link": "/pages/events"
     }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      "header a[href=\"/cart\"] {display: none !important;}",
+      "@media (prefers-reduced-motion: no-preference) {html {scroll-behavior: smooth; }}"
+    ]
   }
 }

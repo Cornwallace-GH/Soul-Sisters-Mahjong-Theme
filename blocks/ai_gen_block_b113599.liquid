@@ -1,0 +1,70 @@
+{% doc %}
+  @prompt
+    Create an elegant, responsive visual brand carousel titled “More Brands to Discover.” Use a full-width editable soft blush background with a centered content area, editable heading and introductory text. Create up to 30 editable brand entries, each with an image picker, brand name and external website URL. Display compact, equal-sized cards with warm ivory backgrounds, subtly rounded corners, consistent image dimensions and bold Montserrat brand names in deep teal. Include a small terracotta “Explore Brand” link with an external-link arrow. Make the entire card clickable and open external links in a new tab. Display three cards at a time on desktop, two on tablet, and one card with a partial preview of the next on mobile. Include subtle previous and next navigation arrows, touch swipe support, keyboard accessibility and smooth horizontal scrolling. Do not autoplay. Hide empty brand entries. Preserve the order entered in the theme editor. Include editable settings for colors, image aspect ratio, section padding, card spacing and heading size. Use the existing theme typography, with Cormorant Garamond for the heading and Montserrat for supporting text. Do not include prices, affiliate codes, product descriptions or large shopping buttons.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}
+.ai-brands-{{ ai_gen_id }}{display:block;width:100%;box-sizing:border-box;background:{{ block.settings.bg }};padding:{{ block.settings.pad }}px 22px;color:{{ block.settings.ink }}}
+.ai-brands-{{ ai_gen_id }}__inner{width:{{ block.settings.desktop_width_percent }}%;max-width:1200px;margin:auto}
+.ai-brands-{{ ai_gen_id }}__title{font:600 {{ block.settings.title_size }}px/1.1 'Cormorant Garamond',Georgia,serif;color:{{ block.settings.teal }};text-align:center;margin:0 0 12px}
+.ai-brands-{{ ai_gen_id }}__intro{font:15px/1.6 Montserrat,Arial,sans-serif;text-align:center;max-width:700px;margin:0 auto 8px}
+.ai-brands-{{ ai_gen_id }}__intro p {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  text-align: center;
+}
+.ai-brands-{{ ai_gen_id }}__controls{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}
+.ai-brands-{{ ai_gen_id }}__arrow{width:40px;height:40px;border:1px solid {{ block.settings.teal }};border-radius:50%;background:transparent;color:{{ block.settings.teal }};font-size:22px;cursor:pointer}
+.ai-brands-{{ ai_gen_id }}__arrow:focus-visible,.ai-brands-{{ ai_gen_id }}__card:focus-visible{outline:3px solid {{ block.settings.teal }};outline-offset:3px}
+.ai-brands-{{ ai_gen_id }}__track{display:flex;gap:{{ block.settings.gap }}px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 2px 8px}
+.ai-brands-{{ ai_gen_id }}__track::-webkit-scrollbar{display:none}
+.ai-brands-{{ ai_gen_id }}__card{box-sizing:border-box;flex:0 0 calc((100% - {{ block.settings.gap | times: 2 }}px)/3);min-width:0;scroll-snap-align:start;background:{{ block.settings.card }};border-radius:10px;overflow:hidden;text-decoration:none;color:{{ block.settings.ink }};display:flex;flex-direction:column}
+.ai-brands-{{ ai_gen_id }}__media{aspect-ratio:{{ block.settings.ratio }};background:#f1eee8;overflow:hidden}
+.ai-brands-{{ ai_gen_id }}__media img,.ai-brands-{{ ai_gen_id }}__media svg{display:block;width:100%;height:100%;object-fit:cover}
+.ai-brands-{{ ai_gen_id }}__body{padding:16px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.ai-brands-{{ ai_gen_id }}__name{font:700 16px/1.35 Montserrat,Arial,sans-serif;color:{{ block.settings.teal }};margin:0}
+.ai-brands-{{ ai_gen_id }}__link{font:600 11px/1.4 Montserrat,Arial,sans-serif;color:{{ block.settings.terracotta }};margin-top:auto}
+@media(max-width:989px){.ai-brands-{{ ai_gen_id }}__card{flex-basis:calc((100% - {{ block.settings.gap }}px)/2)}}
+@media(max-width:600px){.ai-brands-{{ ai_gen_id }}{padding-left:18px;padding-right:18px}.ai-brands-{{ ai_gen_id }}__inner{width:100%}.ai-brands-{{ ai_gen_id }}__card{flex-basis:84%}.ai-brands-{{ ai_gen_id }}__title{font-size:{{ block.settings.title_size | times: 0.8 }}px}}
+@media(prefers-reduced-motion:reduce){.ai-brands-{{ ai_gen_id }}__track{scroll-behavior:auto}}
+{% endstyle %}
+<ai-brands-{{ ai_gen_id }} class="ai-brands-{{ ai_gen_id }}" {{ block.shopify_attributes }}><div class="ai-brands-{{ ai_gen_id }}__inner">
+{% if block.settings.heading != blank %}<h2 class="ai-brands-{{ ai_gen_id }}__title">{{ block.settings.heading | escape }}</h2>{% endif %}
+{% if block.settings.intro != blank %}<div class="ai-brands-{{ ai_gen_id }}__intro">{{ block.settings.intro }}</div>{% endif %}
+<div class="ai-brands-{{ ai_gen_id }}__controls"><button class="ai-brands-{{ ai_gen_id }}__arrow" type="button" data-dir="-1" aria-label="Previous brands">‹</button><button class="ai-brands-{{ ai_gen_id }}__arrow" type="button" data-dir="1" aria-label="Next brands">›</button></div>
+<div class="ai-brands-{{ ai_gen_id }}__track" tabindex="0" aria-label="More brands to discover">
+{% for i in (1..30) %}{% assign nk = 'brand_' | append: i | append: '_name' %}{% assign uk = 'brand_' | append: i | append: '_url' %}{% assign ik = 'brand_' | append: i | append: '_image' %}{% assign name = block.settings[nk] %}{% assign url = block.settings[uk] %}{% assign image = block.settings[ik] %}{% if name != blank and url != blank %}<a class="ai-brands-{{ ai_gen_id }}__card" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="Explore {{ name | escape }} (opens in a new tab)"><div class="ai-brands-{{ ai_gen_id }}__media">{% if image %}<img src="{{ image | image_url: width: 900 }}" alt="{{ image.alt | default: name | escape }}" loading="lazy" width="{{ image.width }}" height="{{ image.height }}">{% else %}{{ 'image' | placeholder_svg_tag }}{% endif %}</div><div class="ai-brands-{{ ai_gen_id }}__body"><h3 class="ai-brands-{{ ai_gen_id }}__name">{{ name | escape }}</h3><span class="ai-brands-{{ ai_gen_id }}__link">Explore Brand <span aria-hidden="true">↗</span></span></div></a>{% endif %}{% endfor %}
+</div></div></ai-brands-{{ ai_gen_id }}>
+<script>(()=>{const t='ai-brands-{{ ai_gen_id }}';if(customElements.get(t))return;class C extends HTMLElement{connectedCallback(){const track=this.querySelector('.ai-brands-{{ ai_gen_id }}__track');this.querySelectorAll('.ai-brands-{{ ai_gen_id }}__arrow').forEach(b=>b.addEventListener('click',()=>{const card=track.querySelector('.ai-brands-{{ ai_gen_id }}__card');if(card)track.scrollBy({left:Number(b.dataset.dir)*(card.getBoundingClientRect().width+(parseFloat(getComputedStyle(track).gap)||0)),behavior:'smooth'})}));track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*track.clientWidth*.8,behavior:'smooth'})}})}}customElements.define(t,C)})();</script>
+{% schema %}{"name":"Brand carousel","tag":null,"class":"brand-carousel-block","settings":[{"type":"text","id":"heading","label":"Heading","default":"More Brands to Discover"},{"type":"richtext","id":"intro","label":"Introductory text","default":"<p>Meet the wonderful brands we love and think you will, too.</p>"},{"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},{"type":"color","id":"bg","label":"Background","default":"#F8E9E4"},{"type":"color","id":"card","label":"Card background","default":"#F4F3EE"},{"type":"color","id":"teal","label":"Deep teal","default":"#315F62"},{"type":"color","id":"ink","label":"Text","default":"#293536"},{"type":"color","id":"terracotta","label":"Explore link","default":"#A13F2D"},{"type":"select","id":"ratio","label":"Image aspect ratio","options":[{"value":"1 / 1","label":"Square"},{"value":"4 / 3","label":"Landscape"},{"value":"3 / 4","label":"Portrait"}],"default":"4 / 3"},{"type":"range","id":"pad","label":"Section padding","min":20,"max":100,"step":5,"unit":"px","default":50},{"type":"range","id":"gap","label":"Card spacing","min":8,"max":40,"step":4,"unit":"px","default":20},{"type":"range","id":"title_size","label":"Heading size","min":24,"max":64,"step":2,"unit":"px","default":42},
+{"type":"image_picker","id":"brand_1_image","label":"Brand 1 image"},{"type":"text","id":"brand_1_name","label":"Brand 1 name"},{"type":"url","id":"brand_1_url","label":"Brand 1 website"},
+{"type":"image_picker","id":"brand_2_image","label":"Brand 2 image"},{"type":"text","id":"brand_2_name","label":"Brand 2 name"},{"type":"url","id":"brand_2_url","label":"Brand 2 website"},
+{"type":"image_picker","id":"brand_3_image","label":"Brand 3 image"},{"type":"text","id":"brand_3_name","label":"Brand 3 name"},{"type":"url","id":"brand_3_url","label":"Brand 3 website"},
+{"type":"image_picker","id":"brand_4_image","label":"Brand 4 image"},{"type":"text","id":"brand_4_name","label":"Brand 4 name"},{"type":"url","id":"brand_4_url","label":"Brand 4 website"},
+{"type":"image_picker","id":"brand_5_image","label":"Brand 5 image"},{"type":"text","id":"brand_5_name","label":"Brand 5 name"},{"type":"url","id":"brand_5_url","label":"Brand 5 website"},
+{"type":"image_picker","id":"brand_6_image","label":"Brand 6 image"},{"type":"text","id":"brand_6_name","label":"Brand 6 name"},{"type":"url","id":"brand_6_url","label":"Brand 6 website"},
+{"type":"image_picker","id":"brand_7_image","label":"Brand 7 image"},{"type":"text","id":"brand_7_name","label":"Brand 7 name"},{"type":"url","id":"brand_7_url","label":"Brand 7 website"},
+{"type":"image_picker","id":"brand_8_image","label":"Brand 8 image"},{"type":"text","id":"brand_8_name","label":"Brand 8 name"},{"type":"url","id":"brand_8_url","label":"Brand 8 website"},
+{"type":"image_picker","id":"brand_9_image","label":"Brand 9 image"},{"type":"text","id":"brand_9_name","label":"Brand 9 name"},{"type":"url","id":"brand_9_url","label":"Brand 9 website"},
+{"type":"image_picker","id":"brand_10_image","label":"Brand 10 image"},{"type":"text","id":"brand_10_name","label":"Brand 10 name"},{"type":"url","id":"brand_10_url","label":"Brand 10 website"},
+{"type":"image_picker","id":"brand_11_image","label":"Brand 11 image"},{"type":"text","id":"brand_11_name","label":"Brand 11 name"},{"type":"url","id":"brand_11_url","label":"Brand 11 website"},
+{"type":"image_picker","id":"brand_12_image","label":"Brand 12 image"},{"type":"text","id":"brand_12_name","label":"Brand 12 name"},{"type":"url","id":"brand_12_url","label":"Brand 12 website"},
+{"type":"image_picker","id":"brand_13_image","label":"Brand 13 image"},{"type":"text","id":"brand_13_name","label":"Brand 13 name"},{"type":"url","id":"brand_13_url","label":"Brand 13 website"},
+{"type":"image_picker","id":"brand_14_image","label":"Brand 14 image"},{"type":"text","id":"brand_14_name","label":"Brand 14 name"},{"type":"url","id":"brand_14_url","label":"Brand 14 website"},
+{"type":"image_picker","id":"brand_15_image","label":"Brand 15 image"},{"type":"text","id":"brand_15_name","label":"Brand 15 name"},{"type":"url","id":"brand_15_url","label":"Brand 15 website"},
+{"type":"image_picker","id":"brand_16_image","label":"Brand 16 image"},{"type":"text","id":"brand_16_name","label":"Brand 16 name"},{"type":"url","id":"brand_16_url","label":"Brand 16 website"},
+{"type":"image_picker","id":"brand_17_image","label":"Brand 17 image"},{"type":"text","id":"brand_17_name","label":"Brand 17 name"},{"type":"url","id":"brand_17_url","label":"Brand 17 website"},
+{"type":"image_picker","id":"brand_18_image","label":"Brand 18 image"},{"type":"text","id":"brand_18_name","label":"Brand 18 name"},{"type":"url","id":"brand_18_url","label":"Brand 18 website"},
+{"type":"image_picker","id":"brand_19_image","label":"Brand 19 image"},{"type":"text","id":"brand_19_name","label":"Brand 19 name"},{"type":"url","id":"brand_19_url","label":"Brand 19 website"},
+{"type":"image_picker","id":"brand_20_image","label":"Brand 20 image"},{"type":"text","id":"brand_20_name","label":"Brand 20 name"},{"type":"url","id":"brand_20_url","label":"Brand 20 website"},
+{"type":"image_picker","id":"brand_21_image","label":"Brand 21 image"},{"type":"text","id":"brand_21_name","label":"Brand 21 name"},{"type":"url","id":"brand_21_url","label":"Brand 21 website"},
+{"type":"image_picker","id":"brand_22_image","label":"Brand 22 image"},{"type":"text","id":"brand_22_name","label":"Brand 22 name"},{"type":"url","id":"brand_22_url","label":"Brand 22 website"},
+{"type":"image_picker","id":"brand_23_image","label":"Brand 23 image"},{"type":"text","id":"brand_23_name","label":"Brand 23 name"},{"type":"url","id":"brand_23_url","label":"Brand 23 website"},
+{"type":"image_picker","id":"brand_24_image","label":"Brand 24 image"},{"type":"text","id":"brand_24_name","label":"Brand 24 name"},{"type":"url","id":"brand_24_url","label":"Brand 24 website"},
+{"type":"image_picker","id":"brand_25_image","label":"Brand 25 image"},{"type":"text","id":"brand_25_name","label":"Brand 25 name"},{"type":"url","id":"brand_25_url","label":"Brand 25 website"},
+{"type":"image_picker","id":"brand_26_image","label":"Brand 26 image"},{"type":"text","id":"brand_26_name","label":"Brand 26 name"},{"type":"url","id":"brand_26_url","label":"Brand 26 website"},
+{"type":"image_picker","id":"brand_27_image","label":"Brand 27 image"},{"type":"text","id":"brand_27_name","label":"Brand 27 name"},{"type":"url","id":"brand_27_url","label":"Brand 27 website"},
+{"type":"image_picker","id":"brand_28_image","label":"Brand 28 image"},{"type":"text","id":"brand_28_name","label":"Brand 28 name"},{"type":"url","id":"brand_28_url","label":"Brand 28 website"},
+{"type":"image_picker","id":"brand_29_image","label":"Brand 29 image"},{"type":"text","id":"brand_29_name","label":"Brand 29 name"},{"type":"url","id":"brand_29_url","label":"Brand 29 website"},
+{"type":"image_picker","id":"brand_30_image","label":"Brand 30 image"},{"type":"text","id":"brand_30_name","label":"Brand 30 name"},{"type":"url","id":"brand_30_url","label":"Brand 30 website"}],"presets":[{"name":"Brand carousel"}]}{% endschema %}

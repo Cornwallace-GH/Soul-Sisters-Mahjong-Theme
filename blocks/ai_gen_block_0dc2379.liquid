@@ -1,0 +1,128 @@
+{% doc %}
+  @prompt
+    Create an elegant, responsive brand directory section titled "More Brands to Discover." Include an editable heading, introductory text and individual repeatable brand blocks with an editable brand name and website URL. Display brand names alphabetically in three equal columns on desktop and two columns on mobile. Each brand name should be clickable and open its website in a new tab. Use the existing theme’s cream background, deep teal text, typography and subtle gold accents. Include a small terracotta external-link arrow beside each brand name. Keep the layout compact, refined and editorial, without images, cards, heavy borders or large buttons. Allow additional brand blocks to be added, removed and reordered through the theme editor., Increase the brand directory capacity from 12 to 30 individually editable brand entries, each with a brand name and website URL. Automatically hide unused entries without leaving empty spaces. Center the heading and introductory text. Match the serif heading font, size and deep teal color of the existing "Brands We Love" heading. Remove the gold divider. Display the brands in three columns on desktop and two columns on mobile. Align the directory width with the featured brand cards above. Maintain compact spacing and the existing cream background. All brand links should open in a new tab., Center the introductory text container horizontally beneath the heading using margin-left: auto and margin-right: auto. Apply text-align: center to the container and all paragraph elements within it. Set its maximum width to 600px. Preserve all 30 brand name and website fields, existing content, colors, typography and responsive column layout. Do not change anything else., Fix only the introductory text alignment. Apply width: 100%; max-width: 600px; margin-left: auto !important; margin-right: auto !important; text-align: center !important; padding-left: 0; padding-right: 0; to the introductory text wrapper and its paragraph elements using the appropriate existing class selectors. Ensure the introductory text shares the exact horizontal center of the heading. Preserve all 30 brand entries and all other settings.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}
+.ai-brand-directory-{{ ai_gen_id }} {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 48px 24px;
+  background: #F3E4DF;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__inner {
+  width: {{ block.settings.desktop_width_percent }}%;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__heading {
+  margin: 0 0 12px;
+  color: {{ block.settings.heading_color }};
+  font-family: var(--serif, Georgia, serif);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__intro,
+.ai-brand-directory-{{ ai_gen_id }}__intro p {
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center;
+  color: #305B60;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__intro {
+  margin-bottom: 28px;
+  font-family: var(--sans, sans-serif);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__item {
+  min-width: 0;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__link {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 0;
+  color: #305B60;
+  font-family: var(--sans, sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__link:hover {
+  color: #C8553D;
+  text-decoration: underline;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__link:focus-visible {
+  outline: 2px solid #305B60;
+  outline-offset: 3px;
+}
+
+.ai-brand-directory-{{ ai_gen_id }}__arrow {
+  color: #C8553D;
+  font-size: 13px;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .ai-brand-directory-{{ ai_gen_id }} {
+    padding: 36px 16px;
+  }
+
+  .ai-brand-directory-{{ ai_gen_id }}__inner {
+    width: 100%;
+  }
+
+  .ai-brand-directory-{{ ai_gen_id }}__heading {
+    font-size: 30px;
+  }
+
+  .ai-brand-directory-{{ ai_gen_id }}__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ai-brand-directory-{{ ai_gen_id }}__list {
+    grid-template-columns: 1fr;
+  }
+}
+{% endstyle %}
+{% capture brand_rows %}{% for i in (1..30) %}{% assign name_key='brand_'|append:i|append:'_name' %}{% assign url_key='brand_'|append:i|append:'_url' %}{% assign brand_name=block.settings[name_key]|strip %}{% assign brand_url=block.settings[url_key] %}{% if brand_name != blank and brand_url != blank %}{{ brand_name | escape }}|{{ brand_url }}~{% endif %}{% endfor %}{% endcapture %}
+{% assign row_array=brand_rows|strip|split:'~' %}{% assign sorted_string='' %}{% for row in row_array %}{% assign parts=row|split:'|' %}{% assign clean_name=parts|first|strip %}{% if clean_name != blank %}{% assign sorted_string=sorted_string|append:clean_name|append:'~~' %}{% endif %}{% endfor %}{% assign sorted_names=sorted_string|split:'~~'|sort_natural %}
+<div class="ai-brand-directory-{{ ai_gen_id }}" {{ block.shopify_attributes }}><div class="ai-brand-directory-{{ ai_gen_id }}__inner">{% if block.settings.heading != blank %}<h2 class="ai-brand-directory-{{ ai_gen_id }}__heading">{{ block.settings.heading | escape }}</h2>{% endif %}{% if block.settings.intro != blank %}<div class="ai-brand-directory-{{ ai_gen_id }}__intro">{{ block.settings.intro }}</div>{% endif %}<ul class="ai-brand-directory-{{ ai_gen_id }}__list">{% for sorted_name in sorted_names %}{% assign target_name=sorted_name|strip %}{% for row in row_array %}{% assign parts=row|split:'|' %}{% assign row_name=parts|first|strip %}{% assign row_url=parts|last|strip %}{% if target_name == row_name and row_url != blank %}<li class="ai-brand-directory-{{ ai_gen_id }}__item"><a class="ai-brand-directory-{{ ai_gen_id }}__link" href="{{ row_url | escape }}" target="_blank" rel="noopener noreferrer"><span>{{ target_name }}</span><span class="ai-brand-directory-{{ ai_gen_id }}__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>{% break %}{% endif %}{% endfor %}{% endfor %}</ul></div></div>
+{% schema %}
+{"name":"Brand directory","settings":[{"type":"text","id":"heading","label":"Heading","default":"More Brands to Discover"},{"type":"richtext","id":"intro","label":"Introductory text","default":"<p>Explore the wonderful brands we love and recommend.</p>"},{"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},{"type":"text","id":"brand_1_name","label":"Brand 1 name"},{"type":"url","id":"brand_1_url","label":"Brand 1 website"},{"type":"text","id":"brand_2_name","label":"Brand 2 name"},{"type":"url","id":"brand_2_url","label":"Brand 2 website"},{"type":"text","id":"brand_3_name","label":"Brand 3 name"},{"type":"url","id":"brand_3_url","label":"Brand 3 website"},{"type":"text","id":"brand_4_name","label":"Brand 4 name"},{"type":"url","id":"brand_4_url","label":"Brand 4 website"},{"type":"text","id":"brand_5_name","label":"Brand 5 name"},{"type":"url","id":"brand_5_url","label":"Brand 5 website"},{"type":"text","id":"brand_6_name","label":"Brand 6 name"},{"type":"url","id":"brand_6_url","label":"Brand 6 website"},{"type":"text","id":"brand_7_name","label":"Brand 7 name"},{"type":"url","id":"brand_7_url","label":"Brand 7 website"},{"type":"text","id":"brand_8_name","label":"Brand 8 name"},{"type":"url","id":"brand_8_url","label":"Brand 8 website"},{"type":"text","id":"brand_9_name","label":"Brand 9 name"},{"type":"url","id":"brand_9_url","label":"Brand 9 website"},{"type":"text","id":"brand_10_name","label":"Brand 10 name"},{"type":"url","id":"brand_10_url","label":"Brand 10 website"},{"type":"text","id":"brand_11_name","label":"Brand 11 name"},{"type":"url","id":"brand_11_url","label":"Brand 11 website"},{"type":"text","id":"brand_12_name","label":"Brand 12 name"},{"type":"url","id":"brand_12_url","label":"Brand 12 website"},{"type":"text","id":"brand_13_name","label":"Brand 13 name"},{"type":"url","id":"brand_13_url","label":"Brand 13 website"},{"type":"text","id":"brand_14_name","label":"Brand 14 name"},{"type":"url","id":"brand_14_url","label":"Brand 14 website"},{"type":"text","id":"brand_15_name","label":"Brand 15 name"},{"type":"url","id":"brand_15_url","label":"Brand 15 website"},{"type":"text","id":"brand_16_name","label":"Brand 16 name"},{"type":"url","id":"brand_16_url","label":"Brand 16 website"},{"type":"text","id":"brand_17_name","label":"Brand 17 name"},{"type":"url","id":"brand_17_url","label":"Brand 17 website"},{"type":"text","id":"brand_18_name","label":"Brand 18 name"},{"type":"url","id":"brand_18_url","label":"Brand 18 website"},{"type":"text","id":"brand_19_name","label":"Brand 19 name"},{"type":"url","id":"brand_19_url","label":"Brand 19 website"},{"type":"text","id":"brand_20_name","label":"Brand 20 name"},{"type":"url","id":"brand_20_url","label":"Brand 20 website"},{"type":"text","id":"brand_21_name","label":"Brand 21 name"},{"type":"url","id":"brand_21_url","label":"Brand 21 website"},{"type":"text","id":"brand_22_name","label":"Brand 22 name"},{"type":"url","id":"brand_22_url","label":"Brand 22 website"},{"type":"text","id":"brand_23_name","label":"Brand 23 name"},{"type":"url","id":"brand_23_url","label":"Brand 23 website"},{"type":"text","id":"brand_24_name","label":"Brand 24 name"},{"type":"url","id":"brand_24_url","label":"Brand 24 website"},{"type":"text","id":"brand_25_name","label":"Brand 25 name"},{"type":"url","id":"brand_25_url","label":"Brand 25 website"},{"type":"text","id":"brand_26_name","label":"Brand 26 name"},{"type":"url","id":"brand_26_url","label":"Brand 26 website"},{"type":"text","id":"brand_27_name","label":"Brand 27 name"},{"type":"url","id":"brand_27_url","label":"Brand 27 website"},{"type":"text","id":"brand_28_name","label":"Brand 28 name"},{"type":"url","id":"brand_28_url","label":"Brand 28 website"},{"type":"text","id":"brand_29_name","label":"Brand 29 name"},{"type":"url","id":"brand_29_url","label":"Brand 29 website"},{"type":"text","id":"brand_30_name","label":"Brand 30 name"},{"type":"url","id":"brand_30_url","label":"Brand 30 website"},{"type":"color","id":"background_color","label":"Background","default":"#F4F3EE"},{"type":"color","id":"text_color","label":"Text","default":"#293536"},{"type":"color","id":"heading_color","label":"Heading","default":"#315F62"},{"type":"color","id":"arrow_color","label":"Arrow","default":"#C8553D"}],"presets":[{"name":"Brand directory"}],"tag":null,"class":"brand-directory-block"}
+{% endschema %}

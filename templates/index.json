@@ -1,74 +1,120 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero",
       "settings": {
-        "text": "Original mahjong racks, thoughtfully chosen essentials, and welcoming lessons in Rockwall, Texas. Whether you’re new to the game or have played for years, there’s a seat for you here.",
-        "link_1": "shopify://collections/all",
-        "link_2": "shopify://pages/lessons"
+        "image": "shopify://shop_images/Ivory_Mahjong_Bowl_on_Floral_Teal_Mat.png",
+        "image_alt": "Ivory American Mahjong tiles in a ceramic bowl, surrounded by natural cane racks on a teal botanical mahjong mat.",
+        "line_1": "One Table.",
+        "line_2": "Endless Connections.",
+        "text": "More than a game, mahjong is an invitation to connect. Discover beginner American Mahjong lessons, thoughtfully curated essentials and a community rooted in friendship.",
+        "button_1": "Learn to Play",
+        "link_1": "https://www.signupgenius.com/go/10C0445ADAD2BAAFCCE9-64192377-mahjong",
+        "button_2": "Explore Our Story",
+        "link_2": "/#shopify-section-template--24979389251809__story"
       }
     },
     "products": {
       "type": "featured-products",
+      "disabled": true,
       "settings": {
+        "heading": "Beautifully designed mahjong essentials. Inspired by connection.",
+        "text": "Original racks and thoughtful essentials, designed to make every game feel a little more special.",
+        "collection": "",
         "count": 3,
-        "link_1": "shopify://collections/all"
+        "background": "band-sand",
+        "button_1": "Shop the Collection",
+        "link_1": "shopify://collections/all",
+        "button_2": "",
+        "link_2": ""
       }
     },
     "lessons": {
       "type": "split",
       "settings": {
         "heading": "Mahjong. A Game That Brings Us Together.",
-        "text": "<p>New to the game? Our beginner lessons are small, relaxed, and full of questions and laughter. You don’t need to know a thing before you arrive.</p><ul><li>3-hour beginner lesson</li><li>Up to 4 students</li><li>Snacks and drinks provided</li></ul>",
-        "photo_note": "Photo of a lesson table",
+        "text": "<p>New to the game? Learn to play American Mahjong in a relaxed, small-group setting with personalized instruction. Whether you're learning for the first time or looking to build confidence to join an open play group, there's a seat for you at our table.</p><ul><li>3-hour American Mahjong Lessons</li><li>Beginner Lessons for up to 4 players</li><li>Private Group Mahjong Lessons for 4, 8 or 12 players</li><li>All mahjong essentials provided, including an official NMJL card to keep</li></ul>",
+        "signature": "",
+        "image": "shopify://shop_images/Soul_Sisters_Mahjong_Lesson_Setup.png",
+        "photo_note": "",
+        "arch": false,
+        "photo_first": false,
         "background": "band-teal",
-        "button_1": "See Lessons",
-        "link_1": "shopify://pages/lessons"
+        "button_1": "Explore Lessons",
+        "link_1": "shopify://pages/mahjong-lessons",
+        "button_2": "",
+        "link_2": ""
       }
     },
     "story": {
       "type": "split",
       "settings": {
         "heading": "A friendship gave it a name.",
-        "text": "<p>For more than 20 years, founder Mindi Potts and her best friend have called each other soul sisters. When Mindi taught her friend the game that had become so meaningful to her, the name finally found its purpose.</p>",
-        "photo_note": "Photo of Mindi",
+        "text": "<p>Mahjong helped me rediscover connection. A lifelong friendship gave that connection a name.</p><p>For more than 20 years, my best friend and I have called each other soul sisters, often dreaming about what we might one day create under that name.</p><p>When I shared my passion for mahjong with her, I realized that the name we had carried for so many years perfectly captured everything mahjong had come to mean to me.</p><p><em>The name finally found its purpose.</em></p><p>Soul Sisters Mahjong was born from a belief that the most meaningful part of mahjong isn't the tiles we play, but the connections we make around the table.</p>",
+        "signature": "— Mindi Potts, Founder",
+        "image": "shopify://shop_images/Warm_Friends_Selfie_Glow.png",
+        "photo_note": "",
+        "arch": false,
         "photo_first": true,
-        "button_2": "Read Our Story",
+        "background": "",
+        "button_1": "",
+        "link_1": "",
+        "button_2": "",
         "link_2": "shopify://pages/about"
       }
     },
     "help": {
       "type": "cards",
-      "settings": {
-        "heading": "A little help at the table.",
-        "background": "band-sand"
-      },
       "blocks": {
         "c0": {
           "type": "card",
           "settings": {
-            "title": "Buying Guide",
-            "text": "<p>What to look for in a mahjong set, from your first to your forever.</p>",
-            "button": "Read the Guide",
-            "link": "shopify://pages/buying-guide"
+            "show_photo": false,
+            "tag": "",
+            "title": "Signature Collections",
+            "price": "",
+            "text": "<p>Designed by a player, for players. Mahjong essentials that combine functionality, quality and style, with thoughtful attention to detail. Our first collection of original mahjong racks is coming soon.</p>",
+            "button": "",
+            "link": "shopify://pages/buying-guide",
+            "button_style": "btn-outline",
+            "new_tab": false
           }
         },
         "c1": {
           "type": "card",
           "settings": {
-            "title": "Favorite Finds",
-            "text": "<p>Tiles, racks, mats, and gifts we genuinely love.</p>",
-            "button": "Shop Favorites",
-            "link": "shopify://pages/favorites"
+            "show_photo": false,
+            "tag": "",
+            "title": "Brand Connections",
+            "price": "",
+            "text": "<p>Explore our favorite mahjong brands, curated collections and special savings on essentials we love.</p>",
+            "button": "Explore Brands",
+            "link": "shopify://pages/brand-connections",
+            "button_style": "btn-outline",
+            "new_tab": false
           }
         },
         "c2": {
           "type": "card",
           "settings": {
-            "title": "Free Resources",
-            "text": "<p>Practice games, beginner tips, and learning aids.</p>",
-            "button": "Keep Practicing",
-            "link": "shopify://pages/resources"
+            "show_photo": false,
+            "tag": "",
+            "title": "Our Community",
+            "price": "",
+            "text": "<p>Find your seat at the table. Discover opportunities to play, build friendships and connect with fellow mahjong enthusiasts.</p>",
+            "button": "",
+            "link": "/pages/community",
+            "button_style": "btn-outline",
+            "new_tab": false
           }
         }
       },
@@ -76,14 +122,24 @@
         "c0",
         "c1",
         "c2"
-      ]
+      ],
+      "settings": {
+        "heading": "Essentials. Inspiration. Connection.",
+        "text": "",
+        "note": "",
+        "background": "band-sand"
+      }
     },
     "banner": {
       "type": "banner",
       "settings": {
-        "link_1": "shopify://pages/contact",
-        "button_2": "Upcoming Dates",
-        "link_2": "shopify://pages/events"
+        "style": "banner",
+        "heading": "There's More to Share.",
+        "text": "From original mahjong designs and thoughtfully curated essentials to new opportunities to learn, play and connect, there's so much to look forward to.",
+        "button_1": "Stay Connected",
+        "link_1": "#shopify-section-sections--24979388268769__179627064281b7e9ba",
+        "button_2": "Upcoming Lessons",
+        "link_2": "https://www.signupgenius.com/go/10C0445ADAD2BAAFCCE9-64192377-mahjong"
       }
     }
   },

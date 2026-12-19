@@ -1,0 +1,341 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_G8aWnc": {
+      "type": "hero",
+      "custom_css": [
+        "@media (min-width: 960px) {.hero.hero-photo-layout {min-height: 440px !important; height: auto !important; padding: 0 !important; box-sizing: border-box; } .hero-photo img {object-position: center 30%; }}"
+      ],
+      "name": "Hero",
+      "settings": {
+        "image": "shopify://shop_images/SSM_Brand_Connections_Hero_v1.webp",
+        "image_alt": "Colorful American mahjong tiles on a rainbow-patterned mat with iridescent racks during a social mahjong game.",
+        "line_1": "Brand Connections",
+        "line_2": "Discover. Shop. Save.",
+        "text": "Discover the brands we love and the collections that inspire us.",
+        "button_1": "Explore Our Brand Partners",
+        "link_1": "#shopify-section-template--25037282083041__cards_DEaFBY",
+        "button_2": "",
+        "link_2": ""
+      }
+    },
+    "banner_qfAArc": {
+      "type": "banner",
+      "custom_css": [
+        "@media (max-width: 699px) {section {padding-top: 64px !important; padding-bottom: 24px !important; } p {margin-bottom: 0; }}"
+      ],
+      "name": "Banner",
+      "settings": {
+        "style": "quote",
+        "heading": "A Little Something for You",
+        "text": "Use code SOULSISTERS for special savings at participating brands.",
+        "button_1": "",
+        "link_1": "",
+        "button_2": "",
+        "link_2": ""
+      }
+    },
+    "rich_text_q7QaUL": {
+      "type": "rich-text",
+      "custom_css": [
+        "section {padding-top: 20px !important; padding-bottom: 20px !important;}"
+      ],
+      "name": "Text",
+      "settings": {
+        "heading": "",
+        "text": "<p><em>Discounts and availability vary by brand. Soul Sisters Mahjong may earn a commission from qualifying purchases.</em></p>",
+        "list_style": "facts",
+        "background": "band-sand",
+        "button_1": "",
+        "link_1": "",
+        "button_2": "",
+        "link_2": ""
+      }
+    },
+    "cards_DEaFBY": {
+      "type": "cards",
+      "blocks": {
+        "card_mcn9Qp": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/SSM_WMS_All_Seasons_1500x1000_215a7ec3-c34a-4ae4-b9c9-fc588c52114d.webp",
+            "show_photo": false,
+            "tag": "",
+            "title": "Woodlands Mahjong Society",
+            "price": "",
+            "text": "<p>Beautifully designed tiles and accessories that celebrate the seasons.</p><p><strong>Save with code SOULSISTERS</strong></p>",
+            "button": "Shop the brand",
+            "link": "https://woodlandsmahjongsociety.com?sca_ref=12749731.h7Z1nncuSR2",
+            "button_style": "btn-primary",
+            "new_tab": false
+          }
+        },
+        "card_nzAYcX": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Miss_Heirloom.jpg",
+            "show_photo": false,
+            "tag": "",
+            "title": "MISS MAHJONG",
+            "price": "",
+            "text": "<p>Distinctive tiles and accessories that blend playful sophistication and colorful designs.&nbsp;</p><p><strong>Save with code SOULSISTERS</strong></p>",
+            "button": "Shop the brand",
+            "link": "https://missmahjong.com/?ref=SOULSISTERS",
+            "button_style": "btn-primary",
+            "new_tab": false
+          }
+        },
+        "card_i6CY8j": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/SSM_My_Fair_Mahjong_Jubilee_1500x1000_8edb5593-a1ac-4e86-91f5-5c2640bf61a7.webp",
+            "show_photo": false,
+            "tag": "",
+            "title": "My Fair Mahjong",
+            "price": "",
+            "text": "<p>Artfully designed tiles and accessories that blend timeless elegance with modern creativity.&nbsp;</p><p><strong>Save with code SOULSISTERS</strong></p>",
+            "button": "Shop the brand",
+            "link": "https://myfairmahjong.com/soulsistersmahjong",
+            "button_style": "btn-primary",
+            "new_tab": false
+          }
+        },
+        "card_Qdy9Mz": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/SSM_Sweet_JoJo_Coastal_Paradise_1500x1000_7adaa613-e196-4f03-9ed8-83c4520f2c39.webp",
+            "show_photo": false,
+            "tag": "",
+            "title": "Sweet JoJo Mahjong",
+            "price": "",
+            "text": "<p>Charming tiles and accessories featuring fresh color palettes and creative designs.&nbsp;</p><p><strong>Save with code SOULSISTERS</strong></p>",
+            "button": "Shop the brand",
+            "link": "https://sweetjojomahjong.com/soulsistersmahjong",
+            "button_style": "btn-primary",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "card_mcn9Qp",
+        "card_nzAYcX",
+        "card_i6CY8j",
+        "card_Qdy9Mz"
+      ],
+      "custom_css": [
+        "div:has(> img) {aspect-ratio: 3 / 2; height: auto; overflow: hidden;}",
+        "img {width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;}",
+        "section {padding-top: 32px !important; padding-bottom: 48px !important;}",
+        "@media (max-width: 699px) {.card {padding: 12px; } .card-photo {width: calc(100% + 24px); margin: -12px -12px 10px; height: 150px; } .card h3 {font-size: 20px; } .card .rte {font-size: 14px; line-height: 1.4; } .card .btn-row {padding-top: 8px; } .card .btn {padding: 10px 20px; font-size: 13px; }}"
+      ],
+      "name": "Cards",
+      "settings": {
+        "heading": "Brands We Love",
+        "text": "",
+        "note": "",
+        "background": "band-sand"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".page-head {padding-top: 40px; padding-bottom: 16px;}",
+        "section {padding-top: 16px; padding-bottom: 32px;}",
+        ".page-head h1 {margin-bottom: 0;}"
+      ],
+      "settings": {}
+    },
+    "17973099006935ede2": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_0dc2379_74rhCR": {
+          "type": "ai_gen_block_0dc2379",
+          "disabled": true,
+          "settings": {
+            "heading": "More Brands to Discover",
+            "intro": "<p>Discover even more mahjong brands, unique collections and accessories to inspire your next table.</p>",
+            "desktop_width_percent": 75,
+            "brand_1_name": "Mahj à la Mode",
+            "brand_1_url": "https://mahjalamode.com/SOULSISTERS",
+            "brand_2_name": "Mahj Pit",
+            "brand_2_url": "https://mahjpit.co/soulsisters",
+            "brand_3_name": "That Mahjong Moment",
+            "brand_3_url": "https://thatmahjongmoment.com/soulsistersmahjong",
+            "brand_4_name": "Mahjong Register",
+            "brand_4_url": "https://mahjongregister.com/soulsisters",
+            "brand_5_name": "",
+            "brand_5_url": "",
+            "brand_6_name": "",
+            "brand_6_url": "",
+            "brand_7_name": "",
+            "brand_7_url": "",
+            "brand_8_name": "",
+            "brand_8_url": "",
+            "brand_9_name": "",
+            "brand_9_url": "",
+            "brand_10_name": "",
+            "brand_10_url": "",
+            "brand_11_name": "",
+            "brand_11_url": "",
+            "brand_12_name": "",
+            "brand_12_url": "",
+            "brand_13_name": "",
+            "brand_13_url": "",
+            "brand_14_name": "",
+            "brand_14_url": "",
+            "brand_15_name": "",
+            "brand_15_url": "",
+            "brand_16_name": "",
+            "brand_16_url": "",
+            "brand_17_name": "",
+            "brand_17_url": "",
+            "brand_18_name": "",
+            "brand_18_url": "",
+            "brand_19_name": "",
+            "brand_19_url": "",
+            "brand_20_name": "",
+            "brand_20_url": "",
+            "brand_21_name": "",
+            "brand_21_url": "",
+            "brand_22_name": "",
+            "brand_22_url": "",
+            "brand_23_name": "",
+            "brand_23_url": "",
+            "brand_24_name": "",
+            "brand_24_url": "",
+            "brand_25_name": "",
+            "brand_25_url": "",
+            "brand_26_name": "",
+            "brand_26_url": "",
+            "brand_27_name": "",
+            "brand_27_url": "",
+            "brand_28_name": "",
+            "brand_28_url": "",
+            "brand_29_name": "",
+            "brand_29_url": "",
+            "brand_30_name": "",
+            "brand_30_url": "",
+            "background_color": "#f3e4df",
+            "text_color": "#315f62",
+            "heading_color": "#315f62",
+            "arrow_color": "#c8553d"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_0dc2379_74rhCR"
+      ],
+      "settings": {}
+    },
+    "1797317667de7ce451": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_b113599_N3D4dG": {
+          "type": "ai_gen_block_b113599",
+          "settings": {
+            "heading": "More Brands to Discover",
+            "intro": "<p>Discover unique collections and accessories to inspire your next table.</p>",
+            "desktop_width_percent": 100,
+            "bg": "#f3e4df",
+            "card": "#f4f3ee",
+            "teal": "#315f62",
+            "ink": "#293536",
+            "terracotta": "#c8553d",
+            "ratio": "4 / 3",
+            "pad": 50,
+            "gap": 20,
+            "title_size": 42,
+            "brand_1_image": "shopify://shop_images/SSM_Brand_Carousel_Mahj_Pit_v1.webp",
+            "brand_1_name": "Mahj Pit",
+            "brand_1_url": "https://mahjpit.co/soulsisters",
+            "brand_2_image": "shopify://shop_images/SSM_Brand_Carousel_Mahj_a_la_Mode_v1.webp",
+            "brand_2_name": "Mahj à la Mode",
+            "brand_2_url": "https://mahjalamode.com/SOULSISTERS",
+            "brand_3_image": "shopify://shop_images/SSM_Brand_Carousel_Mahjong_Register_v1.webp",
+            "brand_3_name": "Mahjong Register",
+            "brand_3_url": "https://mahjongregister.com/soulsisters",
+            "brand_4_image": "shopify://shop_images/SSM_Brand_Carousel_That_Mahjong_Moment_v1.webp",
+            "brand_4_name": "That Mahjong Moment",
+            "brand_4_url": "https://thatmahjongmoment.com/soulsistersmahjong",
+            "brand_5_name": "",
+            "brand_5_url": "",
+            "brand_6_name": "",
+            "brand_6_url": "",
+            "brand_7_name": "",
+            "brand_7_url": "",
+            "brand_8_name": "",
+            "brand_8_url": "",
+            "brand_9_name": "",
+            "brand_9_url": "",
+            "brand_10_name": "",
+            "brand_10_url": "",
+            "brand_11_name": "",
+            "brand_11_url": "",
+            "brand_12_name": "",
+            "brand_12_url": "",
+            "brand_13_name": "",
+            "brand_13_url": "",
+            "brand_14_name": "",
+            "brand_14_url": "",
+            "brand_15_name": "",
+            "brand_15_url": "",
+            "brand_16_name": "",
+            "brand_16_url": "",
+            "brand_17_name": "",
+            "brand_17_url": "",
+            "brand_18_name": "",
+            "brand_18_url": "",
+            "brand_19_name": "",
+            "brand_19_url": "",
+            "brand_20_name": "",
+            "brand_20_url": "",
+            "brand_21_name": "",
+            "brand_21_url": "",
+            "brand_22_name": "",
+            "brand_22_url": "",
+            "brand_23_name": "",
+            "brand_23_url": "",
+            "brand_24_name": "",
+            "brand_24_url": "",
+            "brand_25_name": "",
+            "brand_25_url": "",
+            "brand_26_name": "",
+            "brand_26_url": "",
+            "brand_27_name": "",
+            "brand_27_url": "",
+            "brand_28_name": "",
+            "brand_28_url": "",
+            "brand_29_name": "",
+            "brand_29_url": "",
+            "brand_30_name": "",
+            "brand_30_url": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_b113599_N3D4dG"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero_G8aWnc",
+    "banner_qfAArc",
+    "rich_text_q7QaUL",
+    "cards_DEaFBY",
+    "main",
+    "17973099006935ede2",
+    "1797317667de7ce451"
+  ]
+}
